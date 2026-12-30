@@ -22,8 +22,11 @@
   async function countVisit() {
     // Serialize first visits from simultaneous tabs when Web Locks is available.
     const id = navigator.locks ? await navigator.locks.request(browserKey, browserId) : browserId();
-    if (id) await fetch(endpoint + "/api/visit", {
-      ...options, method: "POST", body: id, keepalive: true
+    if (!id) return;
+    let zone = "";
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+    await fetch(endpoint + "/api/visit", {
+      ...options, method: "POST", body: zone ? id + "|" + zone : id, keepalive: true
     });
   }
 
