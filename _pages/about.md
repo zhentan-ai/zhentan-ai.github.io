@@ -127,3 +127,18 @@ redirect_from:
     </div>
   </div>
 </section>
+
+<section id="visitor-map" hidden aria-labelledby="visitor-heading">
+  <div class="zt-section-head"><h2 id="visitor-heading">Visitors around the world</h2></div>
+  <p>Distinct browsers by country. Only countries with at least three browsers appear.</p>
+  <div class="zt-world"></div>
+  <div class="zt-map-key">
+    <span data-band="1">3–9</span>
+    <span data-band="2">10–24</span>
+    <span data-band="3">25+</span>
+  </div>
+  <details>
+    <summary>Countries by visitor range</summary>
+    <ul></ul>
+  </details>
+</section>

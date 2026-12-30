@@ -294,3 +294,17 @@ body.zt-body {
 #main.zt-shell { animation: none; margin-top: 0; padding-inline: 0; }
 #main.zt-shell::after { display: none; }
 .zt-shell .archive__item-title { margin: 20px 0 5px; font: 600 19px/1.4 var(--sans); letter-spacing: normal; }
+
+/* Visitor map, rendered only after the server releases country groups */
+#visitor-map { margin-top: 52px; border-top: 1px solid var(--rule); color: var(--muted); }
+#visitor-map .zt-section-head { margin-top: 32px; }
+#visitor-map [data-band="1"] { --shade: #df9a93; }
+#visitor-map [data-band="2"] { --shade: #c25059; }
+#visitor-map [data-band="3"] { --shade: #822139; }
+.zt-world svg { width: 100%; height: auto; margin-block: 26px 16px; fill: var(--rule); stroke: var(--paper); stroke-width: .55; fill-rule: evenodd; }
+.zt-world [data-band] { fill: var(--shade); }
+.zt-map-key { display: flex; justify-content: center; gap: 24px; }
+.zt-map-key span::before { content: ""; display: inline-block; background: var(--shade); width: 14px; height: 14px; margin-right: 7px; border-radius: 3px; vertical-align: -1px; }
+#visitor-map details { margin-top: 18px; }
+#visitor-map summary { cursor: pointer; color: var(--accent); }
+.zt-body #visit-preference { margin-top: 18px; }

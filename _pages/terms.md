@@ -1,39 +1,26 @@
 ---
 permalink: /terms/
-title: "Terms and Privacy Policy"
-modified: 2016-06-06
+title: "Privacy"
+academic: true
+author_profile: false
 ---
 
-{% include base_path %}
-{% include toc %}
+## Website visits
 
-## Privacy Policy
+On zhentan-ai.github.io, this site stores a random identifier in your browser to estimate how many distinct browsers visit. A new visit begins after 30 minutes without a page load. Clearing site data or switching browsers can count you again.
 
-The privacy of my visitors is extremely important. This Privacy Policy outlines the types of personal information that is received and collected and how it is used.
+The browser sends the identifier to a counter hosted on ChatGPT Sites. The counter database stores a hash of the identifier, an approximate country when available, the last visit time and a visit count. It does not store your IP address, name, precise location, browsing history or referring page. The site owner can view the totals.
 
-First and foremost, I will never share your email address or any other personal information to anyone without your direct consent.
+After 100 distinct browsers, the homepage can show countries grouped by visitor range. Countries with fewer than three browsers are omitted. The map uses public-domain [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) boundaries.
 
-### Log Files
+## Your choices
 
-Like many other websites, this site uses log files to help learn about when, from where, and how often traffic flows to this site. The information in these log files include:
+The counter respects Global Privacy Control and Do Not Track. You can also turn off counting for this browser below. This removes the local visitor identifier and prevents future counting while the preference is saved. Past counts remain. Clearing site data also clears your preference. The light or dark theme preference is saved separately.
 
-* Internet Protocol addresses (IP)
-* Types of browser
-* Internet Service Provider (ISP)
-* Date and time stamp
-* Referring and exit pages
-* Number of clicks
+<button type="button" class="zt-btn" id="visit-preference" hidden>Stop counting this browser</button>
 
-All of this information is not linked to anything that is personally identifiable.
+## Hosting
 
-### Cookies and Web Beacons
+[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) hosts this site and logs IP addresses for security. The counter’s hosting providers also process network requests. External sites linked here have their own privacy policies.
 
-When you visit this site "convenience" cookies are stored on your computer when you submit a comment to help you log in faster to [Disqus](http://disqus.com) the next time you leave a comment.
-
-Third-party advertisers may also place and read cookies on your browser and/or use web beacons to collect information. This site has no access or control over these cookies. You should review the respective privacy policies on any and all third-party ad servers for more information regarding their practices and how to opt-out.
-
-If you wish to disable cookies, you may do so through your web browser options. Instructions for doing so can be found on the specific web browsers' websites.
-
-#### Google Analytics
-
-Google Analytics is a web analytics tool I use to help understand how visitors engage with this website. It reports website trends using cookies and web beacons without identifying individual visitors. You can read [Google Analytics Privacy Policy](http://www.google.com/analytics/learn/privacy.html).
+For questions, [email {{ site.author.name }}](mailto:{{ site.author.email }}).
