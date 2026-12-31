@@ -126,19 +126,79 @@ body.zt-body {
 
 /* Recruiting and news */
 .zt-openings {
+  --opening-line: #ead7cf;
   display: grid;
-  grid-template-columns: 1.9fr 1fr;
-  gap: 28px;
-  padding: 24px 28px;
-  background: var(--wash);
-  border-radius: 10px;
+  grid-template-columns: minmax(0, 1.58fr) minmax(355px, 1fr);
+  border: 1px solid var(--opening-line);
+  border-radius: 16px;
   line-height: 1.55;
 }
-.zt-openings h2 { font-size: 26px; letter-spacing: -.025em; text-wrap: balance; }
-.zt-openings h3 { color: var(--accent); line-height: 1.65; }
-.zt-openings p, .zt-openings p + p { margin-top: 8px; }
-.zt-apply { border-left: 1px solid var(--rule); padding-left: 28px; }
-.zt-apply strong { white-space: nowrap; }
+[data-theme="dark"] .zt-openings { --opening-line: #593b3f; }
+.zt-opening-intro {
+  --inset: 32px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(120deg, var(--wash), transparent 160%);
+  padding: 28px var(--inset) 0;
+  border-radius: 16px 0 0 16px;
+  overflow: hidden;
+}
+.zt-opening-intro::after {
+  content: "";
+  margin: auto calc(-1 * var(--inset)) 0;
+  aspect-ratio: 660 / 90;
+  background: url("../../images/hudson.svg") center bottom / contain no-repeat;
+  opacity: .8;
+  pointer-events: none;
+}
+[data-theme="dark"] .zt-opening-intro::after { opacity: .55; }
+.zt-openings h2 { font-size: clamp(29px, 2.65vw, 36px); text-wrap: balance; }
+.zt-openings h2 a { color: var(--ink); }
+.zt-openings h2 a:hover { text-decoration-thickness: 1px; }
+.zt-openings h2 em { color: var(--accent); white-space: nowrap; }
+.zt-term {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font: 650 13px/1.35 var(--sans);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.zt-term svg { width: 22px; height: 22px; }
+.zt-opening-intro p { margin-top: 12px; text-wrap: pretty; }
+.zt-opening-intro p + p { margin-top: 8px; padding-bottom: 14px; }
+.zt-opening-intro p a { color: inherit; text-decoration: underline; text-decoration-color: var(--opening-line); text-underline-offset: 3px; }
+.zt-opening-intro p a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.zt-apply {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--opening-line);
+  padding: 26px clamp(22px, 2.5vw, 34px);
+}
+.zt-apply h3 { font: 500 26px/1.2 var(--serif); letter-spacing: -.025em; }
+.zt-apply ul { list-style: none; display: grid; gap: 8px; padding: 0; margin: 16px 0 22px; }
+.zt-apply li { display: flex; align-items: start; gap: 11px; line-height: 1.45; text-wrap: pretty; }
+.zt-apply li span::first-letter { text-transform: uppercase; }
+.zt-apply li svg { width: 16px; height: 16px; margin-top: 4px; color: var(--accent); }
+.zt-apply-email {
+  display: flex;
+  align-items: center;
+  background: var(--accent);
+  color: var(--paper);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.zt-apply-email a { display: flex; flex: 1; justify-content: center; align-items: center; padding: 12px 8px; gap: 10px; color: inherit; }
+.zt-apply-email a svg { width: 18px; height: 18px; }
+.zt-apply-email .zt-copy-btn { width: 46px; height: 44px; margin: 0; border-radius: 0 8px 8px 0; }
+.zt-apply-email .zt-copy-btn::before { content: ""; position: absolute; left: 0; height: 22px; border-left: 1px solid; opacity: .4; }
+.zt-apply-email .zt-copy-btn:hover { color: inherit; background: #0001; }
+.zt-apply-email .zt-copy-btn svg { width: 17px; height: 17px; color: inherit; }
+.zt-apply-email .zt-copy-btn.is-copied::after { right: 0; }
 .zt-filter-bar, .zt-btn-row, .zt-year-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .zt-filter-bar .zt-chip { padding: 7px 13px; border-radius: 24px; font-size: 14px; font-weight: 500; }
 .zt-chip:hover { color: var(--accent); background: var(--wash); }
@@ -222,8 +282,10 @@ body.zt-body {
   .zt-card-grid--3 { grid-template-columns: 1fr; }
 }
 @media (max-width: 920px) {
-  .zt-openings { grid-template-columns: 1fr; padding: 20px; gap: 16px; }
-  .zt-apply { padding: 12px 0 0; border: 0; border-top: 1px solid var(--rule); }
+  .zt-openings { grid-template-columns: 1fr; }
+  .zt-opening-intro { --inset: 24px; border-radius: 16px 16px 0 0; padding-top: 24px; }
+  .zt-apply { padding: 22px 24px 24px; border: 0; border-top: 1px solid var(--opening-line); }
+  .zt-apply-email { max-width: 360px; }
   .zt-intro__heading p a { display: block; }
   .zt-dot { display: none; }
   .zt-contacts .zt-email { width: 100%; }
@@ -267,7 +329,7 @@ body.zt-body {
   .zt-contacts .zt-email { width: auto; }
   .zt-contacts svg { width: 17px; height: 17px; }
   .zt-body h2 { font-size: 30px; }
-  .zt-openings h2 { font-size: 24px; }
+  .zt-openings h2 { font-size: 30px; }
   .zt-section-head, #research { margin-top: 36px; }
   .zt-section-head { gap: 14px; margin-bottom: 16px; }
   .zt-news-item { grid-template-columns: max-content 1fr; gap: 7px 16px; }
@@ -280,6 +342,10 @@ body.zt-body {
   .zt-footer nav { justify-content: start; }
 }
 @media (max-width: 520px) {
+  .zt-opening-intro { --inset: 20px; }
+  .zt-apply { padding-inline: 20px; }
+  .zt-apply-email { font-size: clamp(13px, 4vw, 15px); }
+  .zt-apply-email a { gap: 6px; }
   .zt-filter-bar { gap: 2px; }
   .zt-filter-bar .zt-chip { font-size: 13px; padding: 7px; }
   .zt-intro__heading p a { font-size: 13px; }

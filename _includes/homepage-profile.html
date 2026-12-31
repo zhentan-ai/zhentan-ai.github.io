@@ -1,5 +1,5 @@
 {% assign home = '/' | absolute_url %}
-{% capture instructions %}Email {{ site.author.recruiting_email }} with {{ page.application_materials }}.{% endcapture %}
+{% capture instructions %}Email {{ site.author.recruiting_email }} with your {{ page.application_materials | array_to_sentence_string }}.{% endcapture %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

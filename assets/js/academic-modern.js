@@ -51,6 +51,18 @@
     });
   }
 
+  function initApplicationEmail() {
+    var contact = document.querySelector(".zt-apply-email");
+    if (!contact) return;
+    var address = contact.querySelector("span");
+    var email = address.textContent.trim().replace("[AT]", "@");
+    address.textContent = email;
+    contact.querySelector("a").href = "mailto:" + email;
+    var copy = contact.querySelector("button");
+    copy.dataset.copy = email;
+    copy.hidden = !navigator.clipboard;
+  }
+
   function initCopyButtons() {
     document.querySelectorAll("[data-copy]").forEach(function (btn) {
       if (!navigator.clipboard) {
@@ -58,6 +70,7 @@
         return;
       }
       var timer;
+      var label = btn.getAttribute("aria-label");
       btn.addEventListener("click", function () {
         navigator.clipboard.writeText(btn.dataset.copy).then(function () {
           clearTimeout(timer);
@@ -65,7 +78,7 @@
           btn.setAttribute("aria-label", "Email copied");
           timer = setTimeout(function () {
             btn.classList.remove("is-copied");
-            btn.setAttribute("aria-label", "Copy email address");
+            btn.setAttribute("aria-label", label);
           }, 1600);
         }).catch(function () {
           window.getSelection().selectAllChildren(btn.previousElementSibling);
@@ -392,6 +405,7 @@
     }
     initThemeToggle();
     initMobileMenu();
+    initApplicationEmail();
     initCopyButtons();
     initNewsFeed();
     initPublications();

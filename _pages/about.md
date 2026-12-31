@@ -3,7 +3,10 @@ permalink: /
 title: "Assistant Professor at Stevens Institute of Technology"
 excerpt: "Assistant Professor in the School of Computing at Stevens Institute of Technology and Director of the STAN Lab."
 phd_term: "Fall 2027"
-application_materials: "your CV or résumé, transcripts, and a short description of your research interests"
+application_materials:
+  - CV or résumé
+  - transcripts
+  - a short description of your research interests
 author_profile: false
 academic: true
 hide_title: true
@@ -29,14 +32,44 @@ redirect_from:
 </div>
 
 <section class="zt-openings" id="openings" aria-labelledby="openings-heading">
-  <div>
-    <h2 id="openings-heading"><a href="#openings">{{ page.phd_term }} PhD openings in AI at STAN Lab</a></h2>
-    <p>I’m recruiting PhD students at {{ author.employer }} in Hoboken, New Jersey. Our <a href="#research">research</a> includes trustworthy AI, neuro-symbolic reasoning, and autonomous agents.</p>
-    <p>We also welcome applications for internships, externships, and visiting student positions on a rolling basis.</p>
+  <div class="zt-opening-intro">
+    <h2 id="openings-heading">
+      <a href="#openings">
+        <span class="zt-term">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5q6 5 12 0v-5M22 9v7"/>
+          </svg>
+          {{ page.phd_term }}
+        </span>
+        PhD openings in AI at&nbsp;<em>STAN Lab</em>
+      </a>
+    </h2>
+    <p>Join my group at {{ author.employer }} in Hoboken, New Jersey, to study <a href="#research">trustworthy AI, neuro-symbolic reasoning, and autonomous agents</a>.</p>
+    <p>We also welcome interns, externs, and visiting students on a rolling basis.</p>
   </div>
   <div class="zt-apply">
     <h3>How to apply</h3>
-    <p>Email <strong>{{ author.recruiting_email }}</strong> with {{ page.application_materials }}.</p>
+    <ul role="list">
+      {% for material in page.application_materials %}
+        <li>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 8 3.5 3.5 7.5-7.5"/></svg>
+          <span>{{ material }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="zt-apply-email">
+      <a title="Email your application">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 9 6q1 .7 2 0l9-6"/>
+        </svg>
+        <span>{{ author.recruiting_email }}</span>
+      </a>
+      <button type="button" class="zt-copy-btn" aria-label="Copy application email address" title="Copy email" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+      </button>
+    </div>
   </div>
 </section>
 
