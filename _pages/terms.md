@@ -13,7 +13,7 @@ At the start of a visit, your browser asks [GeoJS](https://www.geojs.io/privacy/
 
 Your browser sends the identifier, browser time zone and any estimated country, region and city names to a counter hosted on ChatGPT Sites. The counter stores a hash of the identifier, the first known country, the last page load time and a visit count. A separate tally counts visits by approximate area. If a city or region is unavailable, the tally may use a matching time zone in countries with several zones. VPNs, mobile networks and device settings can affect these estimates.
 
-Only the site owner can see the detailed totals. The area tallies contain no browser identifiers or timestamps. The counter database does not store IP addresses, names, precise locations, browsing histories or referring pages.
+Only the site owner can see the detailed totals. Each area tally keeps the time of the most recent visit so the owner can sort locations by recency. It contains no browser identifiers or list of individual visit times. The counter database does not store IP addresses, names, precise locations, browsing histories or referring pages.
 
 The visitor map stays private unless the site owner chooses to publish a country summary on the homepage. That summary shows ranges for countries with at least three distinct browsers on this site. Exact totals, cities, regions and visits to the old website stay private. The map uses public-domain [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) boundaries.
 
