@@ -15,7 +15,7 @@ Your browser sends the identifier, browser time zone and any estimated country, 
 
 Only the site owner can see the detailed totals. The area tallies contain no browser identifiers or timestamps. The counter database does not store IP addresses, names, precise locations, browsing histories or referring pages.
 
-After 100 distinct browsers, the homepage can show countries grouped by visitor range. Countries with fewer than three browsers are omitted. The map uses public-domain [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) boundaries.
+The visitor map stays private unless the site owner chooses to publish a country summary on the homepage. That summary shows ranges for countries with at least three distinct browsers on this site. Exact totals, cities, regions and visits to the old website stay private. The map uses public-domain [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) boundaries.
 
 ## Your choices
 

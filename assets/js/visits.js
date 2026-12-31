@@ -87,7 +87,7 @@
     if (!Array.isArray(groups) || groups.length === 0) return;
 
     // Public-domain Natural Earth country boundaries (1:50m, v5.1.2).
-    // The geographic asset is never requested before the server threshold.
+    // Load boundaries only when the owner has published eligible country groups.
     const shapes = await fetch("/assets/data/visitor-countries.json");
     if (!shapes.ok) return;
     const regions = await shapes.json();
