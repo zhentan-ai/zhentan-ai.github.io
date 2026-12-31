@@ -1,0 +1,41 @@
+{% assign home = '/' | absolute_url %}
+{% capture instructions %}Email {{ site.author.recruiting_email }} with {{ page.application_materials }}.{% endcapture %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ home | jsonify }},
+  "name": {{ seo_title | jsonify }},
+  "description": {{ seo_description | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": {{ home | append: '#zhen-tan' | jsonify }},
+    "name": {{ site.author.name | jsonify }},
+    "jobTitle": {{ site.author.role | jsonify }},
+    "image": {{ site.author.avatar | prepend: '/images/' | absolute_url | jsonify }},
+    "sameAs": [
+      {{ site.author.orcid | jsonify }},
+      {{ site.author.googlescholar | jsonify }},
+      {{ site.author.github | prepend: 'https://github.com/' | jsonify }},
+      {{ site.author.linkedin | prepend: 'https://www.linkedin.com/in/' | jsonify }}
+    ],
+    "worksFor": {
+      "@type": "CollegeOrUniversity",
+      "@id": {{ site.author.employer_url | jsonify }},
+      "name": {{ site.author.employer | jsonify }}
+    },
+    "memberOf": {
+      "@type": "ResearchOrganization",
+      "name": "Stevens Trustworthy AI and Neurosymbolics Lab",
+      "alternateName": "STAN Lab",
+      "parentOrganization": { "@id": {{ site.author.employer_url | jsonify }} }
+    }
+  },
+  "hasPart": {
+    "@type": "WebPageElement",
+    "url": {{ home | append: '#openings' | jsonify }},
+    "name": {{ page.phd_term | append: ' PhD openings in AI at STAN Lab' | jsonify }},
+    "description": {{ seo_description | append: ' ' | append: instructions | jsonify }}
+  }
+}
+</script>

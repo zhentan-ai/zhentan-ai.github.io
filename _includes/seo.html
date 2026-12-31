@@ -6,7 +6,10 @@
 {% endif %}
 {% assign seo_url = seo_url | default: site.github.url %}
 
-{% if page.title %}
+{% if page.url == "/" and page.phd_term %}
+  {% capture seo_title %}{{ site.author.name }} · STAN Lab at Stevens · {{ page.phd_term }} AI PhD Openings{% endcapture %}
+  {% assign og_title = seo_title %}
+{% elsif page.title %}
   {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
 {% endif %}
 
@@ -21,6 +24,9 @@
 <title>{{ seo_title | default: site.title }}{% if paginator %}{% unless paginator.page == 1 %} {{ site.title_separator }} {{ site.data.ui-text[site.locale].page | default: "Page" }} {{ paginator.page }}{% endunless %}{% endif %}</title>
 
 {% assign seo_description = page.description | default: page.excerpt | default: site.description %}
+{% if page.url == "/" and page.phd_term %}
+  {% capture seo_description %}Professor {{ site.author.name }} is recruiting {{ page.phd_term }} PhD students in AI at {{ site.author.employer }}. STAN Lab also welcomes interns, externs, and visiting students.{% endcapture %}
+{% endif %}
 {% if seo_description %}
   {% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | escape_once %}
 {% endif %}
@@ -41,7 +47,7 @@
 
 <meta property="og:locale" content="{{ site.locale | default: "en" }}">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
+<meta property="og:title" content="{{ og_title | default: page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
 
 {% if seo_url %}
   <link rel="canonical" href="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
@@ -112,7 +118,10 @@
   </script>
 {% endif %}
 
-{% if site.social %}
+{% if page.url == "/" and page.phd_term %}
+  <meta name="description" content="{{ seo_description }}">
+  {% include homepage-profile.html %}
+{% elsif site.social %}
   <script type="application/ld+json">
     {
       "@context" : "http://schema.org",

@@ -2,6 +2,8 @@
 permalink: /
 title: "Assistant Professor at Stevens Institute of Technology"
 excerpt: "Assistant Professor in the School of Computing at Stevens Institute of Technology and Director of the STAN Lab."
+phd_term: "Fall 2027"
+application_materials: "your CV or résumé, transcripts, and a short description of your research interests"
 author_profile: false
 academic: true
 hide_title: true
@@ -11,7 +13,7 @@ redirect_from:
 ---
 
 {% assign author = site.author %}
-<div class="zt-intro" itemscope itemtype="https://schema.org/Person">
+<div class="zt-intro" id="zhen-tan" itemscope itemtype="https://schema.org/Person" itemid="{{ '/' | absolute_url }}#zhen-tan">
   <div class="zt-intro__heading">
     <h1 itemprop="name">{{ author.name }}</h1>
     <p><span itemprop="jobTitle">{{ author.role }}</span> <span class="zt-dot">·</span> <a href="{{ author.employer_url }}" itemprop="affiliation">{{ author.employer }}</a></p>
@@ -26,16 +28,17 @@ redirect_from:
   </div>
 </div>
 
-<details class="zt-openings" id="openings">
-  <summary>
-    <svg class="zt-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M8 9L19 4v15L8 15H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h4v6M5 15l1.5 6H10l-1.5-6M22 10v3"/>
-    </svg>
-    <span><strong>Join STAN Lab</strong> I’m recruiting Ph.D. students for Fall 2027, as well as interns, externs, and visiting students.</span>
-    <span class="zt-apply">How to apply <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></span>
-  </summary>
-  <p>Email <strong>{{ author.recruiting_email }}</strong> with your CV or résumé, transcripts, and a short description of your research interests. Applications for internships, externships, and visiting positions are open on a rolling basis.</p>
-</details>
+<section class="zt-openings" id="openings" aria-labelledby="openings-heading">
+  <div>
+    <h2 id="openings-heading"><a href="#openings">{{ page.phd_term }} PhD openings in AI at STAN Lab</a></h2>
+    <p>I’m recruiting PhD students at {{ author.employer }} in Hoboken, New Jersey. Our <a href="#research">research</a> includes trustworthy AI, neuro-symbolic reasoning, and autonomous agents.</p>
+    <p>We also welcome applications for internships, externships, and visiting student positions on a rolling basis.</p>
+  </div>
+  <div class="zt-apply">
+    <h3>How to apply</h3>
+    <p>Email <strong>{{ author.recruiting_email }}</strong> with {{ page.application_materials }}.</p>
+  </div>
+</section>
 
 <div class="zt-section-head" id="news">
   <div>

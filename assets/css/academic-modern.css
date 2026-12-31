@@ -125,16 +125,20 @@ body.zt-body {
 .zt-copy-btn.is-copied::after { content: "Copied"; position: absolute; bottom: 100%; font-size: 12px; color: var(--paper); background: var(--ink); border-radius: 4px; padding: 3px 7px; }
 
 /* Recruiting and news */
-.zt-openings { background: var(--wash); border-radius: 10px; font-size: 15px; }
-.zt-openings summary { display: flex; cursor: pointer; padding: 20px 24px; align-items: center; gap: 18px; list-style: none; }
-.zt-openings summary::-webkit-details-marker { display: none; }
-.zt-openings strong, .zt-apply, .zt-megaphone { color: var(--accent); }
-.zt-openings summary strong { font-size: 16px; margin-right: 10px; }
-.zt-openings .zt-megaphone { width: 25px; height: 25px; }
-.zt-apply { margin-left: auto; display: flex; align-items: center; gap: 7px; white-space: nowrap; font-weight: 600; }
-.zt-apply svg { width: 15px; }
-.zt-openings[open] .zt-apply svg { transform: rotate(180deg); }
-.zt-openings p { padding: 0 64px 22px 67px; }
+.zt-openings {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 28px;
+  padding: 24px 28px;
+  background: var(--wash);
+  border-radius: 10px;
+  line-height: 1.55;
+}
+.zt-openings h2 { font-size: 26px; letter-spacing: -.025em; text-wrap: balance; }
+.zt-openings h3 { color: var(--accent); line-height: 1.65; }
+.zt-openings p, .zt-openings p + p { margin-top: 8px; }
+.zt-apply { border-left: 1px solid var(--rule); padding-left: 28px; }
+.zt-apply strong { white-space: nowrap; }
 .zt-filter-bar, .zt-btn-row, .zt-year-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .zt-filter-bar .zt-chip { padding: 7px 13px; border-radius: 24px; font-size: 14px; font-weight: 500; }
 .zt-chip:hover { color: var(--accent); background: var(--wash); }
@@ -215,10 +219,11 @@ body.zt-body {
   .zt-intro__body { font-size: 17px; }
   .zt-intro__body { margin-top: 20px; }
   .zt-contacts { gap: 12px 17px; font-size: 14px; }
-  .zt-openings summary strong { display: block; }
   .zt-card-grid--3 { grid-template-columns: 1fr; }
 }
 @media (max-width: 920px) {
+  .zt-openings { grid-template-columns: 1fr; padding: 20px; gap: 16px; }
+  .zt-apply { padding: 12px 0 0; border: 0; border-top: 1px solid var(--rule); }
   .zt-intro__heading p a { display: block; }
   .zt-dot { display: none; }
   .zt-contacts .zt-email { width: 100%; }
@@ -261,11 +266,8 @@ body.zt-body {
   .zt-contacts { margin-top: 20px; gap: 14px 18px; }
   .zt-contacts .zt-email { width: auto; }
   .zt-contacts svg { width: 17px; height: 17px; }
-  .zt-openings summary { display: grid; grid-template-columns: 24px 1fr; gap: 10px 12px; padding: 18px; align-items: start; }
-  .zt-openings summary strong { margin-bottom: 4px; }
-  .zt-apply { grid-column: 2; margin: 0; }
-  .zt-openings p { padding: 0 18px 20px; }
   .zt-body h2 { font-size: 30px; }
+  .zt-openings h2 { font-size: 24px; }
   .zt-section-head, #research { margin-top: 36px; }
   .zt-section-head { gap: 14px; margin-bottom: 16px; }
   .zt-news-item { grid-template-columns: max-content 1fr; gap: 7px 16px; }
