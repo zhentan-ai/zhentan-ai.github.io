@@ -5,6 +5,7 @@
   const endpoint = document.currentScript.dataset.endpoint;
   const map = document.getElementById("visitor-map");
   const browserKey = "zt-browser";
+  const lastLoadKey = "zt-visit-last-load";
   const optOutKey = "zt-no-visits";
   const options = { credentials: "omit", referrerPolicy: "no-referrer" };
   const privacySignal = navigator.globalPrivacyControl || navigator.doNotTrack === "1";
@@ -19,15 +20,43 @@
     return id;
   }
 
-  async function countVisit() {
-    // Serialize first visits from simultaneous tabs when Web Locks is available.
-    const id = navigator.locks ? await navigator.locks.request(browserKey, browserId) : browserId();
+  async function approximateArea() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    try {
+      const result = await fetch("https://get.geojs.io/v1/ip/geo.json", {
+        ...options, signal: controller.signal, cache: "no-store", redirect: "error"
+      });
+      if (!result.ok) return "";
+      const {country_code, region, city} = await result.json();
+      if (!/^[A-Z]{2}$/.test(country_code)) return "";
+      const name = value => typeof value === "string" && !value.includes("|") ? value.trim().slice(0, 80) : "";
+      return "|" + [country_code, name(region), name(city)].join("|");
+    } catch {
+      return "";
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function recordPage() {
+    const id = browserId();
     if (!id) return;
+    const elapsed = Date.now() - Number(localStorage.getItem(lastLoadKey));
+    const area = elapsed >= 1800000 || elapsed < 0 ? await approximateArea() : "";
+    if (localStorage.getItem(optOutKey) || localStorage.getItem(browserKey) !== id) return;
     let zone = "";
     try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
-    await fetch(endpoint + "/api/visit", {
-      ...options, method: "POST", body: zone ? id + "|" + zone : id, keepalive: true
+    const result = await fetch(endpoint + "/api/visit", {
+      ...options, method: "POST", body: id + "|" + zone + area, keepalive: true
     });
+    if (result.ok && localStorage.getItem(browserKey) === id) localStorage.setItem(lastLoadKey, String(Date.now()));
+  }
+
+  async function countVisit() {
+    // Serialize first visits so simultaneous tabs share a single lookup.
+    if (navigator.locks) await navigator.locks.request(browserKey, recordPage);
+    else await recordPage();
   }
 
   function setupPrivacy() {
@@ -44,6 +73,7 @@
       else {
         localStorage.setItem(optOutKey, "1");
         localStorage.removeItem(browserKey);
+        localStorage.removeItem(lastLoadKey);
       }
       update();
     });
